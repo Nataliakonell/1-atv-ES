@@ -1,0 +1,108 @@
+// FILA
+#include <stdio.h>
+#include <stdlib.h>
+
+#define TAM 100
+
+typedef struct {
+    int dados[TAM];
+    int inicio, fim;
+} Fila;
+
+void inicializar(Fila *f) {
+    f->inicio = f->fim = 0;
+}
+
+int estaVazia(Fila *f) {
+    return f->inicio == f->fim;
+}
+
+int estaCheia(Fila *f) {
+    return (f->fim + 1) % TAM == f->inicio;
+}
+
+void enfileirar(Fila *f, int valor) {
+    if (estaCheia(f)) {
+        printf("Erro: Fila cheia!\n");
+        return;
+    }
+    f->dados[f->fim] = valor;
+    f->fim = (f->fim + 1) % TAM;
+    printf("Valor %d inserido na fila.\n", valor);
+}
+
+void desenfileirar(Fila *f) {
+    if (estaVazia(f)) {
+        printf("Erro: Fila vazia!\n");
+        return;
+    }
+    int valor = f->dados[f->inicio];
+    f->inicio = (f->inicio + 1) % TAM;
+    printf("Valor %d removido da fila.\n", valor);
+}
+
+void buscar(Fila *f, int valor) {
+    int i = f->inicio;
+    while (i != f->fim) {
+        if (f->dados[i] == valor) {
+            printf("Valor %d encontrado na fila.\n", valor);
+            return;
+        }
+        i = (i + 1) % TAM;
+    }
+    printf("Valor %d não encontrado.\n", valor);
+}
+
+void imprimir(Fila *f) {
+    printf("Fila: ");
+    int i = f->inicio;
+    while (i != f->fim) {
+        printf("%d ", f->dados[i]);
+        i = (i + 1) % TAM;
+    }
+    printf("\n");
+}
+
+int main() {
+    Fila fila;
+    inicializar(&fila);
+
+    int opcao, valor;
+
+    do {
+        printf("\n--- Menu Fila ---\n");
+        printf("1. Inserir (Enfileirar)\n");
+        printf("2. Remover (Desenfileirar)\n");
+        printf("3. Buscar\n");
+        printf("4. Imprimir Fila\n");
+        printf("0. Sair\n");
+        printf("Escolha uma opção: ");
+        scanf("%d", &opcao);
+
+        switch(opcao) {
+            case 1:
+                printf("Digite o valor a enfileirar: ");
+                scanf("%d", &valor);
+                enfileirar(&fila, valor);
+                break;
+            case 2:
+                desenfileirar(&fila);
+                break;
+            case 3:
+                printf("Digite o valor a buscar: ");
+                scanf("%d", &valor);
+                buscar(&fila, valor);
+                break;
+            case 4:
+                imprimir(&fila);
+                break;
+            case 0:
+                printf("Saindo...\n");
+                break;
+            default:
+                printf("Opção inválida.\n");
+        }
+    } while(opcao != 0);
+
+    return 0;
+}
